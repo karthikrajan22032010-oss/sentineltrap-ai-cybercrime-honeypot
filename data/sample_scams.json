@@ -1,0 +1,92 @@
+{
+  "metadata": {
+    "description": "100% synthetic multi-lingual scam conversation scripts for SentinelTrap AI demo & testing.",
+    "disclaimer": "All names, phone numbers, UPI IDs, bank accounts, crypto wallets, and URLs are purely fictional placeholders."
+  },
+  "scenarios": [
+    {
+      "id": "scam_tanglish_job",
+      "title": "Tanglish Telegram Part-Time Task Scam",
+      "platform": "Telegram",
+      "language": "Tanglish",
+      "scam_type": "part_time_job",
+      "recommended_persona": "job_seeker",
+      "description": "Synthetic task scam promising daily earnings via prepaid merchant tasks. Shares UPI handle demo.taskpay@okaxis (syndicate link).",
+      "messages": [
+        "Hi bro, daily 3000 to 5000 earn panna part-time online job iruku. Simple Google Maps rating task dhaan, interest iruka?",
+        "Super! First trial task mudicha 200rs immediate UPI credit aagum. Enga Telegram manager contact pannunga: +919000011122",
+        "VIP task unlock panna 1000rs security deposit pannanum, 10 mins la 1450rs return varum. Indha UPI ku anupunga: demo.taskpay@okaxis"
+      ]
+    },
+    {
+      "id": "scam_english_digital_arrest",
+      "title": "English CBI Digital Arrest Impersonation",
+      "platform": "WhatsApp",
+      "language": "English",
+      "scam_type": "digital_arrest",
+      "recommended_persona": "cautious_citizen",
+      "description": "Synthetic digital arrest scam impersonating a CBI/Cyber Crime officer claiming a FedEx parcel seizure.",
+      "messages": [
+        "URGENT NOTICE: This is Inspector Verma from CBI Cyber Cell. A parcel in your name using your Aadhaar was seized with illegal items. A non-bailable warrant is active.",
+        "You are now under Digital Arrest. Do not disconnect or tell anyone. Your bank accounts will be frozen in 2 hours unless you complete verification.",
+        "To clear your name from the FIR, transfer refundable verification deposit of Rs. 45000 to official RBI escrow account 123456789012 IFSC SBIN0001234 or call +919000055566 immediately."
+      ]
+    },
+    {
+      "id": "scam_tamil_kyc",
+      "title": "Tamil Bank KYC Block & Phishing Link",
+      "platform": "WhatsApp",
+      "language": "Tamil",
+      "scam_type": "kyc_otp",
+      "recommended_persona": "cautious_citizen",
+      "description": "Synthetic Tamil KYC suspension scam pushing a shortened phishing link and requesting OTP.",
+      "messages": [
+        "வணக்கம்! உங்கள் வங்கி கணக்கு KYC முடிவடையவில்லை. இன்று மாலைக்குள் கணக்கு முடக்கப்படும் (freeze).",
+        "உடனே உங்கள் KYC புதுப்பிக்க இந்த லிங்க் கிளிக் செய்யுங்கள்: https://bit.ly/demo-tn-kyc-99",
+        "உங்கள் மொபைலுக்கு வந்த 6 இலக்க OTP எண்ணை உடனே அனுப்புங்கள். உதவிக்கு அழைக்கவும்: 9000011122"
+      ]
+    },
+    {
+      "id": "scam_english_investment",
+      "title": "English VIP Stock & Crypto Investment Group",
+      "platform": "Telegram",
+      "language": "English",
+      "scam_type": "investment_scam",
+      "recommended_persona": "retail_investor",
+      "description": "Synthetic high-yield crypto/IPO group sharing TRON wallet and overlapping UPI demo.taskpay@okaxis (syndicate link).",
+      "messages": [
+        "Hello! Welcome to Institutional Alpha Equity & Crypto Club. Members achieved 320% profit in last month's pre-IPO block trades.",
+        "Minimum entry is Rs. 15000 or 200 USDT. Register on our trading portal: https://tinyurl.com/demo-alpha-desk",
+        "Send INR deposit to our nodal desk UPI demo.taskpay@okaxis or USDT (TRC20) to TDemoSynthWallet999999999999999999 for instant activation."
+      ]
+    },
+    {
+      "id": "scam_hinglish_kyc",
+      "title": "Hinglish Electricity / Bank Account Freeze Scam",
+      "platform": "WhatsApp",
+      "language": "Hinglish",
+      "scam_type": "kyc_otp",
+      "recommended_persona": "cautious_citizen",
+      "description": "Synthetic Hinglish urgency scam pushing a fake verification link and phone number.",
+      "messages": [
+        "Namaste sir, urgent alert! Aapka bank KYC expire ho gaya hai, aaj raat 9 baje account block ho jayega.",
+        "Please jaldi update karne ke liye is portal par login karein: https://bit.ly/demo-kyc-update-01 ya officer ko call karein +919000077788",
+        "Verification fee Rs. 100 turant is UPI par bhejo: demo.verifydesk@ybl aur OTP share karo."
+      ]
+    },
+    {
+      "id": "scam_hindi_digital_arrest",
+      "title": "Hindi Police/TRAI Parcel Arrest Threat",
+      "platform": "Telegram",
+      "language": "Hindi",
+      "scam_type": "digital_arrest",
+      "recommended_persona": "cautious_citizen",
+      "description": "Synthetic Hindi digital arrest threat claiming SIM card misuse and demanding immediate settlement.",
+      "messages": [
+        "चेतावनी: मैं दिल्ली साइबर क्राइम पुलिस से बोल रहा हूँ। आपके नाम का सिम कार्ड मनी लॉन्ड्रिंग केस में पकड़ा गया है।",
+        "आपका अरेस्ट वारंट जारी है। किसी को मत बताइए, तुरंत +919000055566 पर संपर्क करें।",
+        "जाँच के लिए ₹25,000 सुरक्षित खाते में ट्रांसफर करें: demo.rbi.clear@ibl"
+      ]
+    }
+  ]
+}

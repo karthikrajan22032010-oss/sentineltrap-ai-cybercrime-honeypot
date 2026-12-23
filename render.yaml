@@ -1,0 +1,38 @@
+# Render Blueprint for SentinelTrap AI (TN Police Hackathon 2027)
+# Single Docker Web Service running linked FastAPI (internal :8000) + Streamlit (public $PORT).
+# Deploy via Render Dashboard -> New -> Blueprint -> Connect your GitHub repo.
+
+services:
+  - type: web
+    name: sentineltrap-ai-tn-police
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /_stcore/health
+    autoDeploy: true
+    envVars:
+      - key: AUTO_SEED_DEMO_DATA
+        value: "true"
+      - key: ENABLE_LLM_EXTRACTION_FALLBACK
+        value: "false"
+      - key: DB_PATH
+        value: "/app/data/sentineltrap.db"
+      - key: EXPORTS_DIR
+        value: "/app/exports"
+      - key: OLLAMA_BASE_URL
+        value: "http://127.0.0.1:11434"
+      - key: OLLAMA_MODEL
+        value: "llama3"
+      # Override these demo credentials in Render Dashboard -> Environment for production demos
+      - key: CHIEF_USERNAME
+        value: "chief"
+      - key: CHIEF_PASSWORD
+        sync: false
+      - key: POLICE_USERNAME
+        value: "police"
+      - key: POLICE_PASSWORD
+        sync: false
+      - key: CHIEF_REGISTRATION_CODE
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false

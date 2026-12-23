@@ -1,0 +1,100 @@
+{
+  "metadata": {
+    "jurisdiction": "Tamil Nadu Police - Cyber Crime Wing",
+    "framework": "Bharatiya Nyaya Sanhita (BNS) 2023, Information Technology Act 2000 (amended 2008), BSA 2023 Section 63",
+    "note": "Automated legal mapping is advisory and requires Human-in-the-Loop (HITL) officer verification before filing FIR or chargesheet."
+  },
+  "sections": [
+    {
+      "section_code": "BNS 318(4)",
+      "act": "Bharatiya Nyaya Sanhita, 2023",
+      "title": "Cheating and dishonestly inducing delivery of property",
+      "description": "Applies when a suspect deceives a victim into transferring money, UPI payments, crypto assets, or property under false pretences such as fake job tasks, high-return investment schemes, or fabricated penalties.",
+      "ipc_equivalent": "IPC Section 420",
+      "max_penalty": "Imprisonment up to 7 years and fine",
+      "classification": "Cognizable / Non-Bailable",
+      "scam_types": ["part_time_job", "investment_scam", "kyc_otp", "digital_arrest"],
+      "ioc_triggers": ["UPI", "BANK_ACCOUNT", "IFSC", "CRYPTO_WALLET"],
+      "keyword_triggers": [
+        "transfer", "deposit", "payment", "upi", "gpay", "phonepe", "paytm",
+        "profit", "return", "task", "recharge", "commission", "invest", "trading",
+        "crypto", "usdt", "bonus", "withdraw", "fee", "fine", "bail", "refund",
+        "panam", "anuppu", "kattunga", "laabham", "பணம்", "அனுப்புங்கள்", "முதலீடு",
+        "paise", "bhejo", "kamao", "munafa", "account", "bank"
+      ],
+      "priority": 1
+    },
+    {
+      "section_code": "BNS 319(2)",
+      "act": "Bharatiya Nyaya Sanhita, 2023",
+      "title": "Cheating by personation",
+      "description": "Applies when a suspect pretends to be another person or official (such as Police, CBI, ED, Customs, RBI, TRAI, or Bank Manager) to deceive and induce the target.",
+      "ipc_equivalent": "IPC Section 419",
+      "max_penalty": "Imprisonment up to 5 years, or fine, or both",
+      "classification": "Cognizable / Bailable",
+      "scam_types": ["digital_arrest", "kyc_otp"],
+      "ioc_triggers": ["URL", "PHONE"],
+      "keyword_triggers": [
+        "police", "cbi", "ed", "ncb", "customs", "rbi", "trai", "court", "judge",
+        "warrant", "digital arrest", "cyber cell", "fir", "parcel", "drugs",
+        "money laundering", "aadhaar", "pan", "kyc", "sbi", "hdfc", "icici",
+        "bank manager", "officer", "verification", "arrest", "blocked", "suspend",
+        "கைது", "காவல்", "வங்கி", "அதிகாரி", "kaaval", "thunai", "adhikaari",
+        "thana", "giraftar", "adhaar", "sim block"
+      ],
+      "priority": 2
+    },
+    {
+      "section_code": "IT Act 66D",
+      "act": "Information Technology Act, 2000",
+      "title": "Punishment for cheating by personation by using computer resource",
+      "description": "Applies to cheating by impersonation facilitated through communication devices, messaging apps (Telegram/WhatsApp), phishing links, spoofed portals, or VoIP/video calls.",
+      "ipc_equivalent": "IT Act 66D (Special Law; read alongside IPC 419 / 420 legacy notes)",
+      "max_penalty": "Imprisonment up to 3 years and fine up to Rs. 1 lakh",
+      "classification": "Cognizable / Bailable",
+      "scam_types": ["part_time_job", "investment_scam", "kyc_otp", "digital_arrest"],
+      "ioc_triggers": ["URL", "UPI", "PHONE", "CRYPTO_WALLET"],
+      "keyword_triggers": [
+        "link", "portal", "app", "apk", "telegram", "whatsapp", "video call",
+        "skype", "otp", "click", "login", "website", "group", "channel",
+        "bot", "http", "bit.ly", "tinyurl", "லிங்க்", "செயலி", "ஆன்லைன்", "klick"
+      ],
+      "priority": 3
+    },
+    {
+      "section_code": "IT Act 66C",
+      "act": "Information Technology Act, 2000",
+      "title": "Punishment for identity theft",
+      "description": "Applies when suspects fraudulently solicit or misuse OTPs, electronic signatures, passwords, banking credentials, or KYC identity documents.",
+      "ipc_equivalent": "IT Act 66C (Special Law; legacy cross-ref IPC 419/468)",
+      "max_penalty": "Imprisonment up to 3 years and fine up to Rs. 1 lakh",
+      "classification": "Cognizable / Bailable",
+      "scam_types": ["kyc_otp"],
+      "ioc_triggers": ["URL"],
+      "keyword_triggers": [
+        "otp", "pin", "cvv", "password", "passcode", "kyc", "aadhaar",
+        "pan card", "netbanking", "verify account", "one time password", "code",
+        "ஓடிபி", "கடவுச்சொல்", "கேஒய்சி", "otp bhejo", "otp sollu"
+      ],
+      "priority": 4
+    },
+    {
+      "section_code": "BNS 308(2)",
+      "act": "Bharatiya Nyaya Sanhita, 2023",
+      "title": "Extortion",
+      "description": "Applies when a suspect intentionally puts a person in fear of injury, arrest, account freeze, or legal prosecution to dishonestly induce delivery of money.",
+      "ipc_equivalent": "IPC Section 384",
+      "max_penalty": "Imprisonment up to 7 years, or fine, or both",
+      "classification": "Cognizable / Non-Bailable",
+      "scam_types": ["digital_arrest"],
+      "ioc_triggers": ["UPI", "BANK_ACCOUNT"],
+      "keyword_triggers": [
+        "digital arrest", "warrant", "jail", "prison", "freeze", "frozen",
+        "court order", "immediately", "urgent", "don't tell anyone", "confidential",
+        "disconnect", "police station", "case registered", "arrest warrant",
+        "கைது", "சிறை", "உடனே", "giraftari", "jail jana", "udane"
+      ],
+      "priority": 5
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+# SentinelTrap AI — Full-Stack Local Docker Compose
+# Usage:
+#   Default (uses host Ollama if running, else smart offline fallback):
+#     docker compose up --build
+#
+#   Optional (also run Ollama locally inside Docker):
+#     docker compose --profile ollama up --build
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sentineltrap-backend
+    command: ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "8000:8000"
+    environment:
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-llama3}
+      - OLLAMA_TIMEOUT=${OLLAMA_TIMEOUT:-20}
+      - DB_PATH=/app/data/sentineltrap.db
+      - EXPORTS_DIR=/app/exports
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - AUTO_SEED_DEMO_DATA=${AUTO_SEED_DEMO_DATA:-true}
+      - DEFAULT_OFFICER_NAME=${DEFAULT_OFFICER_NAME:-Inspector K. Aravind}
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
+      - WHATSAPP_ACCESS_TOKEN=${WHATSAPP_ACCESS_TOKEN:-}
+      - WHATSAPP_VERIFY_TOKEN=${WHATSAPP_VERIFY_TOKEN:-}
+      - INSTAGRAM_ACCESS_TOKEN=${INSTAGRAM_ACCESS_TOKEN:-}
+      - MESSENGER_PAGE_TOKEN=${MESSENGER_PAGE_TOKEN:-}
+      - DISCORD_BOT_TOKEN=${DISCORD_BOT_TOKEN:-}
+      - X_BEARER_TOKEN=${X_BEARER_TOKEN:-}
+      - SMS_WEBHOOK_SECRET=${SMS_WEBHOOK_SECRET:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data:/app/data
+      - ./exports:/app/exports
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - sentineltrap-net
+    restart: unless-stopped
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sentineltrap-dashboard
+    command:
+      [
+        "streamlit",
+        "run",
+        "dashboard/app.py",
+        "--server.address",
+        "0.0.0.0",
+        "--server.port",
+        "8501",
+        "--server.headless",
+        "true",
+      ]
+    ports:
+      - "8501:8501"
+    environment:
+      # Internal container-to-container link (Streamlit server -> FastAPI backend)
+      - BACKEND_URL=http://backend:8000
+      # Browser-facing URL for clickable /docs, /redoc & curl snippets
+      - PUBLIC_BACKEND_URL=http://127.0.0.1:8000
+      - DEFAULT_OFFICER_NAME=${DEFAULT_OFFICER_NAME:-Inspector K. Aravind}
+      - CHIEF_USERNAME=${CHIEF_USERNAME:-chief}
+      - CHIEF_PASSWORD=${CHIEF_PASSWORD:-chief@2026}
+      - POLICE_USERNAME=${POLICE_USERNAME:-police}
+      - POLICE_PASSWORD=${POLICE_PASSWORD:-police@2026}
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3)",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    networks:
+      - sentineltrap-net
+    restart: unless-stopped
+
+  # Optional local Ollama container (activate with: docker compose --profile ollama up --build)
+  ollama:
+    image: ollama/ollama:latest
+    container_name: sentineltrap-ollama
+    profiles: ["ollama"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+    networks:
+      - sentineltrap-net
+    restart: unless-stopped
+
+networks:
+  sentineltrap-net:
+    driver: bridge
+
+volumes:
+  ollama_models:
